@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Al Rakin</title>
+<meta name="description" content="Portfolio of Abdullah Al Rakin: medical student at Jamalpur Medical College, science competition winner, maker and volleyball champion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky bar, hero with portrait, highlight strip, achievement cards with photo rows, project grid, contact. */
+:root{
+  --bg:#f3f6f6; --surface:#ffffff; --fg:#14272b; --muted:#566b70; --line:#d5e0e1;
+  --accent:#0b7d78; --accent-fg:#ffffff; --signal:#d9482b; --soft:#e3f0ef;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1a1c; --surface:#152427; --fg:#e6f0f0; --muted:#93aaad; --line:#264045;
+    --accent:#4fd1c5; --accent-fg:#06201e; --signal:#ff7a59; --soft:#18302f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1a1c; --surface:#152427; --fg:#e6f0f0; --muted:#93aaad; --line:#264045;
+  --accent:#4fd1c5; --accent-fg:#06201e; --signal:#ff7a59; --soft:#18302f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px))}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{font-family:var(--font-display);font-weight:700;text-decoration:none;color:var(--fg);white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;min-width:0}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{color:var(--fg);background:var(--soft)}
+.theme{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:6px 10px;font:500 .85rem var(--font-body);cursor:pointer}
+
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:center;padding:60px 0 48px}
+.eyebrow{font-family:var(--font-mono);font-size:.8rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.3rem,6vw,3.7rem);font-weight:700;margin:14px 0 18px;letter-spacing:-.02em}
+.hero h1 span{color:var(--accent)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:.95rem}
+.btn.primary{background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{border:1px solid var(--line);color:var(--fg);background:var(--surface)}
+.portrait{margin:0;min-width:0}
+.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:18px;border:1px solid var(--line)}
+.portrait figcaption{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);margin-top:10px}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding-bottom:48px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.fact b{display:block;font-family:var(--font-display);font-size:1.15rem}
+.fact span{color:var(--muted);font-size:.9rem}
+
+section{padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:64px}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+.head h2{font-size:1.7rem}
+.head p{color:var(--muted);font-size:.95rem}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about p+p{margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-width:0}
+.chip{background:var(--soft);padding:6px 12px;border-radius:999px;font-size:.87rem;font-weight:500}
+
+.group{margin-top:34px}
+.group:first-of-type{margin-top:0}
+.group>h3{font-family:var(--font-mono);font-size:.82rem;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.ach{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;display:grid;grid-template-columns:84px 1fr;gap:6px 20px}
+.yr{font-family:var(--font-mono);font-size:1rem;color:var(--signal);font-weight:500;padding-top:2px}
+.ach h4{font-family:var(--font-display);font-size:1.25rem;margin:0 0 4px}
+.place{font-size:.88rem;color:var(--accent);font-weight:500;margin-bottom:8px}
+.ach .body p{color:var(--muted);font-size:.96rem}
+.shots{grid-column:2;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.shot{border:0;padding:0;background:var(--soft);border-radius:10px;overflow:hidden;cursor:zoom-in;min-width:0}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .tag{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);letter-spacing:.05em;text-transform:uppercase}
+.card h3{font-size:1.25rem}
+.card p{color:var(--muted);font-size:.95rem}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.parts span{font-family:var(--font-mono);font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
+
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.contact div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.contact small{display:block;font-family:var(--font-mono);font-size:.74rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.contact a{font-weight:600;overflow-wrap:anywhere;color:var(--fg);text-decoration:none}
+.contact a:hover{color:var(--accent);text-decoration:underline}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(5,12,14,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:90vh;border-radius:8px}
+.lightbox button{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:14px;border:0;border-radius:8px;background:#fff;color:#111;font:600 .95rem var(--font-body);padding:8px 14px;cursor:pointer}
+
+@media (max-width:720px){
+  .hero,.about{grid-template-columns:1fr;gap:28px}
+  .hero{padding:36px 0 32px}
+  .portrait{order:-1;max-width:320px}
+  .ach{grid-template-columns:1fr;padding:18px}
+  .shots{grid-column:1}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Abdullah Al Rakin</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#achievements">Achievements</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Medical student · Maker · Champion</p>
+      <h1>Abdullah <span>Al Rakin</span></h1>
+      <p class="lead">Medical student at Jamalpur Medical College who builds electronics for real problems, from a rooftop tank alarm to a smart IV monitor, and plays volleyball to win.</p>
+      <div class="cta">
+        <a class="btn primary" href="#achievements">See achievements</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="profile.jpg" alt="Portrait of Abdullah Al Rakin standing in a park with trees">
+      <figcaption>Jamalpur Medical College · Batch 10</figcaption>
+    </figure>
+  </header>
+
+  <div class="facts" aria-label="Highlights">
+    <div class="fact"><b>IEEE YESIST12 2021</b><span>Junior Einstein runner-up, global final</span></div>
+    <div class="fact"><b>1st place, 2020</b><span>National Science and Technology Week, Mymensingh</span></div>
+    <div class="fact"><b>Volleyball champion</b><span>Sports Week 2026, plus best player 2025</span></div>
+  </div>
+
+  <section id="about">
+    <div class="head"><h2>About</h2><p>Short version</p></div>
+    <div class="about">
+      <div>
+        <p>I am a medical student who started building science projects at school and kept going. I won first place in a national science week project presentation in 2020 and reached the IEEE YESIST12 global final in 2021.</p>
+        <p>I like projects that solve a problem I can see around me, then explain them so anyone can follow, whether that is a circuit diagram or an animated story. Off the court and the workbench, I am studying medicine.</p>
+      </div>
+      <div class="chips" aria-label="Skills">
+        <span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Sensors</span>
+        <span class="chip">Wi-Fi dashboards</span><span class="chip">Video editing</span>
+        <span class="chip">Animation</span><span class="chip">Volleyball</span><span class="chip">Badminton</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="head"><h2>Achievements</h2><p>Tap any photo to enlarge</p></div>
+    <div id="achList"></div>
+  </section>
+
+  <section id="projects">
+    <div class="head"><h2>Projects</h2><p>What I have built</p></div>
+    <div class="grid" id="projList"></div>
+  </section>
+
+  <section id="contact">
+    <div class="head"><h2>Contact</h2><p>Say hello</p></div>
+    <div class="contact">
+      <div><small>Phone</small><a href="tel:+8801315834760">+880 1315-834760</a></div>
+      <div><small>Email</small><a href="mailto:alrakin66@gmail.com">alrakin66@gmail.com</a></div>
+      <div><small>Facebook</small><a href="https://www.facebook.com/share/1cNrgbPGMW/" target="_blank" rel="noopener">Open Facebook profile</a></div>
+      <div><small>YouTube</small><a href="https://youtube.com/@thecrazyideasbd" target="_blank" rel="noopener">@thecrazyideasbd</a></div>
+      <div><small>Instagram</small><a href="https://www.instagram.com/its._.rakin" target="_blank" rel="noopener">@its._.rakin</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Abdullah Al Rakin. All projects and awards shown are my own.</div>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" id="lbClose">Close</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+/*
+  ADD NEW ACHIEVEMENTS HERE
+  1. Put the photo in the "images" folder.
+  2. Copy one block below, paste it at the TOP of its group, and change the text.
+  3. "group" must be exactly "Science and innovation" or "Sports".
+*/
+const ACHIEVEMENTS = [
+  {
+    group: "Sports",
+    year: "2026",
+    title: "Volleyball Champion and Badminton Runners-up",
+    place: "Annual Sports Week 2026, Jamalpur Medical College, Batch 10",
+    text: "Led the batch to the volleyball title and finished second in the badminton category.",
+    images: [
+      { src: "sports-2026-trophies.jpg", alt: "Volleyball champion trophy, badminton runners-up trophy and gold medal from Sports Week 2026" },
+      { src: "whitecoat-trophies.jpg", alt: "Abdullah Al Rakin holding the Sports Week 2026 trophies in his white coat" }
+    ]
+  },
+  {
+    group: "Sports",
+    year: "2025",
+    title: "Best Volleyball Player",
+    place: "Annual Sports Week 2025, Jamalpur Medical College, Batch 10",
+    text: "Named best volleyball player of the tournament. The same week also brought the football runners-up and volleyball champion awards.",
+    images: [
+      { src: "best-volleyball-player-2025.jpg", alt: "Best Volleyball Player trophy, Annual Sports Week 2025" },
+      { src: "boishakh-trophies.jpg", alt: "Abdullah Al Rakin with three Sports Week trophies and medals" },
+      { src: "medals-football-volleyball.jpg", alt: "Silver football runners-up medal and gold volleyball champion medal" }
+    ]
+  },
+  {
+    group: "Science and innovation",
+    year: "2021",
+    title: "IEEE YESIST12 Global Final: Junior Einstein Runner-up",
+    place: "IEEE Region 10 Humanitarian Technology Conference, hosted by IEEE Bangalore Section",
+    text: "Represented Team Rakin at the global final and received the Second Runner-up certificate in the Innovation Challenge Track.",
+    images: [
+      { src: "yesist12-runnerup.jpg", alt: "IEEE YESIST12 Global Final 2021 Junior Einstein Runner Up announcement for Team Rakin" },
+      { src: "cert-ieee-appreciation.jpg", alt: "IEEE Certificate of Appreciation, Second Runner Up, Innovation Challenge Track" }
+    ]
+  },
+  {
+    group: "Science and innovation",
+    year: "2020",
+    title: "1st place, Project Presentation (Junior Group)",
+    place: "41st National Science and Technology Week, Mymensingh District Administration",
+    text: "Won first place in the online project presentation competition while in Class 10 at Mymensingh Zilla School, and received the award on stage.",
+    images: [
+      { src: "science-week-award.jpg", alt: "Receiving the award at the National Science and Technology Week ceremony in Mymensingh" },
+      { src: "cert-science-week-2020.jpg", alt: "Certificate from the District Administrator's Office, Mymensingh, for first place" }
+    ]
+  },
+  {
+    group: "Science and innovation",
+    year: "2019",
+    title: "Science Fair and Olympiad Certificate",
+    place: "41st National Science and Technology Week, Mymensingh Sadar Upazila",
+    text: "Took part in the upazila science fair, science olympiad and science quiz for Mymensingh Zilla School, junior group.",
+    images: [
+      { src: "cert-upazila-2019.jpg", alt: "Upazila science week certificate, 2019" }
+    ]
+  }
+];
+
+const PROJECTS = [
+  {
+    tag: "University competition",
+    title: "IV Guardian",
+    text: "An ESP32 monitor that weighs the IV bag, counts drips and warns nurses with lights and a buzzer. A Wi-Fi dashboard shows every bed at once.",
+    parts: ["ESP32", "Load cell + HX711", "IR drip sensor", "OLED", "Buzzer"]
+  },
+  {
+    tag: "2021 · Home build",
+    title: "Water tank overflow alarm",
+    text: "An alarm for our rooftop water tank that sounds when the water reaches the top, so no more wasted water or wet roofs.",
+    parts: ["Float sensor", "Alarm", "Rooftop install"]
+  },
+  {
+    tag: "Creative",
+    title: "Animated story video",
+    text: "A short animated story that tells the tank alarm project in a friendly cartoon style, made with AI-generated scenes and edited in CapCut.",
+    parts: ["Google Flow", "CapCut", "FlipaClip"]
+  }
+];
+
+</script>
+<script>
+(function(){
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+  function openLb(src,alt){lbImg.src=src;lbImg.alt=alt;lb.classList.add('open');document.getElementById('lbClose').focus()}
+  function closeLb(){lb.classList.remove('open');lbImg.src=''}
+  lb.addEventListener('click',function(e){if(e.target!==lbImg)closeLb()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+
+  var list=document.getElementById('achList'),groups={},order=[];
+  ACHIEVEMENTS.forEach(function(a){if(!groups[a.group]){groups[a.group]=[];order.push(a.group)}groups[a.group].push(a)});
+  order.forEach(function(g){
+    var box=el('div','group');box.appendChild(el('h3','',g));
+    groups[g].forEach(function(a){
+      var card=el('article','ach');
+      card.appendChild(el('div','yr',a.year));
+      var body=el('div','body');
+      body.appendChild(el('h4','',a.title));
+      body.appendChild(el('p','place',a.place));
+      body.appendChild(el('p','',a.text));
+      card.appendChild(body);
+      var shots=el('div','shots');
+      a.images.forEach(function(im){
+        var b=el('button','shot');b.type='button';b.setAttribute('aria-label','Enlarge photo: '+im.alt);
+        var i=el('img');i.src=im.src;i.alt=im.alt;i.loading='lazy';b.appendChild(i);
+        b.addEventListener('click',function(){openLb(im.src,im.alt)});
+        shots.appendChild(b);
+      });
+      card.appendChild(shots);box.appendChild(card);
+    });
+    list.appendChild(box);
+  });
+
+  var pl=document.getElementById('projList');
+  PROJECTS.forEach(function(p){
+    var c=el('article','card');
+    c.appendChild(el('span','tag',p.tag));c.appendChild(el('h3','',p.title));c.appendChild(el('p','',p.text));
+    var parts=el('div','parts');p.parts.forEach(function(x){parts.appendChild(el('span','',x))});
+    c.appendChild(parts);pl.appendChild(c);
+  });
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var root=document.documentElement;
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
