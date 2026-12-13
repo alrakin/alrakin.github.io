@@ -12,8 +12,8 @@ const ACHIEVEMENTS = [
     place: "Annual Sports Week 2026, Jamalpur Medical College, Batch 10",
     text: "Led the batch to the volleyball title and finished second in the badminton category.",
     images: [
-      { src: "images/sports-2026-trophies.jpg", alt: "Volleyball champion trophy, badminton runners-up trophy and gold medal from Sports Week 2026" },
-      { src: "images/whitecoat-trophies.jpg", alt: "Abdullah Al Rakin holding the Sports Week 2026 trophies in his white coat" }
+      { src: "sports-2026-trophies.jpg", alt: "Volleyball champion trophy, badminton runners-up trophy and gold medal from Sports Week 2026" },
+      { src: "whitecoat-trophies.jpg", alt: "Abdullah Al Rakin holding the Sports Week 2026 trophies in his white coat" }
     ]
   },
   {
@@ -23,9 +23,9 @@ const ACHIEVEMENTS = [
     place: "Annual Sports Week 2025, Jamalpur Medical College, Batch 10",
     text: "Named best volleyball player of the tournament. The same week also brought the football runners-up and volleyball champion awards.",
     images: [
-      { src: "images/best-volleyball-player-2025.jpg", alt: "Best Volleyball Player trophy, Annual Sports Week 2025" },
-      { src: "images/boishakh-trophies.jpg", alt: "Abdullah Al Rakin with three Sports Week trophies and medals" },
-      { src: "images/medals-football-volleyball.jpg", alt: "Silver football runners-up medal and gold volleyball champion medal" }
+      { src: "best-volleyball-player-2025.jpg", alt: "Best Volleyball Player trophy, Annual Sports Week 2025" },
+      { src: "boishakh-trophies.jpg", alt: "Abdullah Al Rakin with three Sports Week trophies and medals" },
+      { src: "medals-football-volleyball.jpg", alt: "Silver football runners-up medal and gold volleyball champion medal" }
     ]
   },
   {
@@ -35,8 +35,8 @@ const ACHIEVEMENTS = [
     place: "IEEE Region 10 Humanitarian Technology Conference, hosted by IEEE Bangalore Section",
     text: "Represented Team Rakin at the global final and received the Second Runner-up certificate in the Innovation Challenge Track.",
     images: [
-      { src: "images/yesist12-runnerup.jpg", alt: "IEEE YESIST12 Global Final 2021 Junior Einstein Runner Up announcement for Team Rakin" },
-      { src: "images/cert-ieee-appreciation.jpg", alt: "IEEE Certificate of Appreciation, Second Runner Up, Innovation Challenge Track" }
+      { src: "yesist12-runnerup.jpg", alt: "IEEE YESIST12 Global Final 2021 Junior Einstein Runner Up announcement for Team Rakin" },
+      { src: "cert-ieee-appreciation.jpg", alt: "IEEE Certificate of Appreciation, Second Runner Up, Innovation Challenge Track" }
     ]
   },
   {
@@ -46,8 +46,8 @@ const ACHIEVEMENTS = [
     place: "41st National Science and Technology Week, Mymensingh District Administration",
     text: "Won first place in the online project presentation competition while in Class 10 at Mymensingh Zilla School, and received the award on stage.",
     images: [
-      { src: "images/science-week-award.jpg", alt: "Receiving the award at the National Science and Technology Week ceremony in Mymensingh" },
-      { src: "images/cert-science-week-2020.jpg", alt: "Certificate from the District Administrator's Office, Mymensingh, for first place" }
+      { src: "science-week-award.jpg", alt: "Receiving the award at the National Science and Technology Week ceremony in Mymensingh" },
+      { src: "cert-science-week-2020.jpg", alt: "Certificate from the District Administrator's Office, Mymensingh, for first place" }
     ]
   },
   {
@@ -57,7 +57,7 @@ const ACHIEVEMENTS = [
     place: "41st National Science and Technology Week, Mymensingh Sadar Upazila",
     text: "Took part in the upazila science fair, science olympiad and science quiz for Mymensingh Zilla School, junior group.",
     images: [
-      { src: "images/cert-upazila-2019.jpg", alt: "Upazila science week certificate, 2019" }
+      { src: "cert-upazila-2019.jpg", alt: "Upazila science week certificate, 2019" }
     ]
   }
 ];
